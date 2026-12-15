@@ -1,6 +1,6 @@
 {
   "name": "actions-audit",
-  "version": "1.1.0",
+  "version": "1.1.2",
   "description": "Zero-dependency GitHub Actions CI/CD supply-chain & workflow security scanner",
   "type": "module",
   "bin": {
@@ -13,29 +13,37 @@
     ".": "./src/actions_engine.js"
   },
   "files": [
-    "src/",
     "bin/",
-    "action.yml",
+    "src/",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "server.json"
   ],
   "keywords": [
     "github-actions",
-    "security",
-    "supply-chain",
+    "github-security",
     "ci-cd",
+    "workflow-security",
+    "security-audit",
+    "supply-chain-security",
+    "devsecops",
+    "mcp",
+    "model-context-protocol",
     "sarif",
-    "workflow",
-    "audit",
-    "scanner"
+    "static-analysis",
+    "pwn-request"
   ],
   "license": "MIT",
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=18"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/toolshield/actions-audit.git"
+    "url": "https://github.com/lazarus426666/actions-audit.git"
   },
-  "homepage": "https://app.toolshield-audit.workers.dev/actions"
+  "homepage": "https://app.toolshield-audit.workers.dev/actions",
+  "bugs": {
+    "url": "https://github.com/lazarus426666/actions-audit/issues"
+  },
+  "mcpName": "io.github.lazarus426666/actions-audit"
 }
