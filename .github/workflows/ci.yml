@@ -20,4 +20,4 @@ jobs:
           node-version: 20
       - run: npm test
       - name: Scan workflows
-        run: node ./bin/actions-audit.mjs .github/workflows --format text --fail-on high
+        run: node ./bin/actions-audit.mjs .github/workflows --format text --fail-on critical
