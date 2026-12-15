@@ -1,0 +1,8 @@
+name: actions-audit
+branding:
+  icon: lock
+  color: blue
+runs:
+  using: "node20"
+  main: "bin/actions-audit.mjs"
+description: "Scan GitHub Actions workflows for supply-chain and hardening issues."

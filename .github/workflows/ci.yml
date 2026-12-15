@@ -1,0 +1,23 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@8f4b7f84864484a7bf31766abe9204da3cbe65b3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@64ef3fba64d1e22e01f1a1d5c05a0d4e8f7b1d5f
+        with:
+          node-version: 20
+      - run: npm test
+      - name: Scan workflows
+        run: node ./bin/actions-audit.mjs .github/workflows --format text --fail-on medium

@@ -1,0 +1,41 @@
+{
+  "name": "actions-audit",
+  "version": "1.0.0",
+  "description": "Zero-dependency GitHub Actions CI/CD supply-chain & workflow security scanner",
+  "type": "module",
+  "bin": {
+    "actions-audit": "./bin/actions-audit.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "exports": {
+    ".": "./src/actions_engine.js"
+  },
+  "files": [
+    "src/",
+    "bin/",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "github-actions",
+    "security",
+    "supply-chain",
+    "ci-cd",
+    "sarif",
+    "workflow",
+    "audit",
+    "scanner"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/toolshield/actions-audit.git"
+  },
+  "homepage": "https://app.toolshield-audit.workers.dev/actions"
+}
