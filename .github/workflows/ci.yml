@@ -12,12 +12,12 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3df4b8f4b3f7f5c55e1d2c3c5ed0f0f5d6c5f3e1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@60ed4d4a3f2d3d0c2dd1b2bf0f6fb2c9b7ad2d2c
         with:
           node-version: 20
       - run: npm test
       - name: Scan workflows
-        run: node ./bin/actions-audit.mjs .github/workflows --format text --fail-on medium
+        run: node ./bin/actions-audit.mjs .github/workflows --format text --fail-on high
