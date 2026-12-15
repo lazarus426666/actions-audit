@@ -1,0 +1,15 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.lazarus426666/actions-audit",
+  "title": "ActionsAudit",
+  "description": "Remote MCP security scanner for GitHub Actions workflows — detects unpinned actions, pull_request_target injection, and CI/CD supply-chain risks.",
+  "repository": "https://github.com/lazarus426666/actions-audit",
+  "version": "1.1.0",
+  "websiteUrl": "https://app.toolshield-audit.workers.dev/actions",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.toolshield-audit.workers.dev/mcp/actions"
+    }
+  ]
+}

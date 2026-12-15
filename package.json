@@ -1,6 +1,6 @@
 {
   "name": "actions-audit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Zero-dependency GitHub Actions CI/CD supply-chain & workflow security scanner",
   "type": "module",
   "bin": {

@@ -1,3 +1,5 @@
+[![ToolShield Score](https://app.toolshield-audit.workers.dev/badge/repo/lazarus426666/actions-audit.svg)](https://app.toolshield-audit.workers.dev/audit/lazarus426666/actions-audit)
+
 # actions-audit
 
 Lightweight GitHub Actions workflow scanner for CI/CD supply-chain and hardening review.
@@ -70,3 +72,20 @@ jobs:
 Try the hosted scanner at https://app.toolshield-audit.workers.dev for a browser-based workflow review.
 
 Need help remediating findings? Deep AI Remediation is $19, or get the Team 5-Pack for $49.
+
+
+## Live web scanner
+
+https://app.toolshield-audit.workers.dev/actions
+
+## Remote MCP client setup
+
+```json
+{
+  "mcpServers": {
+    "actions-audit": {
+      "url": "https://app.toolshield-audit.workers.dev/mcp/actions"
+    }
+  }
+}
+```
