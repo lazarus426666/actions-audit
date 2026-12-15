@@ -17,12 +17,12 @@ test('format markdown has summary', async () => { const r = await scanWorkflowCo
 test('format sarif version', async () => { const r = await scanWorkflowContent(bad); assert.match(formatSarif(r), /2\.1\.0/); });
 test('shouldFail high', async () => { const r = await scanWorkflowContent(bad); assert.equal(shouldFail(r, 'high'), true); });
 test('shouldFail critical only false when no critical', async () => { const r = await scanWorkflowContent(bad); assert.equal(shouldFail(r, 'critical'), false); });
-test('scanWorkflowFiles', async () => { const p = '/srv/workspace/actions-audit/tmp-test.yml'; try { await fs.writeFile(p, bad); const r = await scanWorkflowFiles([p]); assert.ok(r.findings.length > 0); } finally { await fs.rm(p, { force: true }); } });
-test('cli help', async () => { const { stdout } = await exec('node', ['./bin/actions-audit.mjs', '--help'], { cwd: '/srv/workspace/actions-audit' }); assert.match(stdout, /Usage:/); });
-test('cli version', async () => { const { stdout } = await exec('node', ['./bin/actions-audit.mjs', '--version'], { cwd: '/srv/workspace/actions-audit' }); assert.match(stdout.trim(), /^1\.1\.2$/); });
-test('cli exits 1 on fail-on low', () => { const p = '/srv/workspace/actions-audit/tmp-test.yml'; try { writeFileSync(p, bad); const r = spawnSync('node', ['./bin/actions-audit.mjs', '--fail-on', 'low', p], { cwd: '/srv/workspace/actions-audit', encoding: 'utf8' }); assert.equal(r.status, 1); } finally { rmSync(p, { force: true }); } });
-test('cli json output', async () => { const p = '/srv/workspace/actions-audit/tmp-test.yml'; try { await fs.writeFile(p, bad); const { stdout } = await exec('node', ['./bin/actions-audit.mjs', '--format', 'json', '--fail-on', 'none', p], { cwd: '/srv/workspace/actions-audit' }); assert.match(stdout, /"summary"/); } finally { await fs.rm(p, { force: true }); } });
-test('cli markdown output', async () => { const p = '/srv/workspace/actions-audit/tmp-test.yml'; try { await fs.writeFile(p, bad); const { stdout } = await exec('node', ['./bin/actions-audit.mjs', '--format', 'markdown', '--fail-on', 'none', p], { cwd: '/srv/workspace/actions-audit' }); assert.match(stdout, /Score|Grade/); } finally { await fs.rm(p, { force: true }); } });
+test('scanWorkflowFiles', async () => { const p = `${process.cwd()}/tmp-test.yml`; try { await fs.writeFile(p, bad); const r = await scanWorkflowFiles([p]); assert.ok(r.findings.length > 0); } finally { await fs.rm(p, { force: true }); } });
+test('cli help', async () => { const { stdout } = await exec('node', ['./bin/actions-audit.mjs', '--help'], { cwd: `${process.cwd()}` }); assert.match(stdout, /Usage:/); });
+test('cli version', async () => { const { stdout } = await exec('node', ['./bin/actions-audit.mjs', '--version'], { cwd: `${process.cwd()}` }); assert.match(stdout.trim(), /^1\.1\.2$/); });
+test('cli exits 1 on fail-on low', () => { const p = `${process.cwd()}/tmp-test.yml`; try { writeFileSync(p, bad); const r = spawnSync('node', ['./bin/actions-audit.mjs', '--fail-on', 'low', p], { cwd: `${process.cwd()}`, encoding: 'utf8' }); assert.equal(r.status, 1); } finally { rmSync(p, { force: true }); } });
+test('cli json output', async () => { const p = `${process.cwd()}/tmp-test.yml`; try { await fs.writeFile(p, bad); const { stdout } = await exec('node', ['./bin/actions-audit.mjs', '--format', 'json', '--fail-on', 'none', p], { cwd: `${process.cwd()}` }); assert.match(stdout, /"summary"/); } finally { await fs.rm(p, { force: true }); } });
+test('cli markdown output', async () => { const p = `${process.cwd()}/tmp-test.yml`; try { await fs.writeFile(p, bad); const { stdout } = await exec('node', ['./bin/actions-audit.mjs', '--format', 'markdown', '--fail-on', 'none', p], { cwd: `${process.cwd()}` }); assert.match(stdout, /Score|Grade/); } finally { await fs.rm(p, { force: true }); } });
 test('scan score numeric', async () => { const r = await scanWorkflowContent('permissions:\n  contents: read\n'); assert.equal(typeof r.summary.score, 'number'); });
 test('summary text exists', async () => { const r = await scanWorkflowContent('permissions:\n  contents: read\n'); assert.equal(typeof r.summary.grade, 'string'); });
 test('sarif has runs', async () => { const r = await scanWorkflowContent(bad); assert.ok(JSON.parse(formatSarif(r)).runs); });
@@ -30,7 +30,7 @@ test('text formatter includes grade', async () => { const r = await scanWorkflow
 
 test('--mcp stdio initialize/tools/list/tools/call', async () => {
   const child = spawnSync('node', ['./bin/actions-audit.mjs', '--mcp'], {
-    cwd: '/srv/workspace/actions-audit',
+    cwd: `${process.cwd()}`,
     input: [
       JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'test', version: '1.0.0' } } }),
       JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} }),
