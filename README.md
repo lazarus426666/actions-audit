@@ -4,6 +4,11 @@
 
 Lightweight GitHub Actions workflow scanner for CI/CD supply-chain and hardening review.
 
+Live Web Scanner, Security Directory & Pro CI/CD API:
+https://app.toolshield-audit.workers.dev/
+https://app.toolshield-audit.workers.dev/directory
+https://app.toolshield-audit.workers.dev/#pro
+
 ## Quickstart
 
 ```bash
