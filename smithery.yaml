@@ -1,0 +1,6 @@
+name: actions-audit
+version: 1.0.0
+description: GitHub Actions workflow security auditor.
+transport: http
+server:
+  url: https://app.toolshield-audit.workers.dev/mcp/actions

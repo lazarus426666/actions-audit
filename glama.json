@@ -1,4 +1,8 @@
 {
   "$schema": "https://glama.ai/mcp/schemas/server.json",
-  "maintainers": ["lazarus426666"]
+  "maintainers": ["lazarus426666"],
+  "name": "io.github.lazarus426666/actions-audit",
+  "description": "Audit GitHub Actions workflows for CI/CD supply-chain and hardening risks.",
+  "websiteUrl": "https://app.toolshield-audit.workers.dev/actions",
+  "mcpUrl": "https://app.toolshield-audit.workers.dev/mcp/actions"
 }
