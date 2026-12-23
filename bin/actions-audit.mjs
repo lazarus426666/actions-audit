@@ -183,16 +183,12 @@ async function main() {
   const output = render(result, opts.format);
 
   if (!opts.quiet) {
-    if (opts.format === 'json' || opts.format === 'sarif') process.stdout.write(`${output}\n`);
-    else console.log(output);
+    if (opts.format === 'text') console.log(output);
+    else process.stdout.write(`${output}\n`);
   }
-
   if (!opts.quiet && opts.format === 'text') {
-    const sev = result.summary.maxSeverity;
-    if (sev === 'high' || sev === 'critical') {
-      process.stderr.write('\nTip: high/critical findings detected. Review AI-assisted remediation at https://app.toolshield-audit.workers.dev/actions\n');
-      process.stderr.write('Free scanner (no signup): https://app.toolshield-audit.workers.dev/#free-scan — Pro deep audit / CI packs: https://app.toolshield-audit.workers.dev/#pro\n');
-    }
+    if (['high', 'critical'].includes(result.summary.maxSeverity)) process.stderr.write('\nTip: high/critical findings detected. Review AI-assisted remediation at https://app.toolshield-audit.workers.dev/actions\n');
+    process.stderr.write('ToolShield Audit \u2014 free no-signup scan: https://app.toolshield-audit.workers.dev/#free-scan | $9 Pro deep audit: https://app.toolshield-audit.workers.dev/#pro\n');
   }
 
   return opts.failOnPassed && shouldFail(result, opts.failOn) ? 1 : 0;
