@@ -191,6 +191,7 @@ async function main() {
     const sev = result.summary.maxSeverity;
     if (sev === 'high' || sev === 'critical') {
       process.stderr.write('\nTip: high/critical findings detected. Review AI-assisted remediation at https://app.toolshield-audit.workers.dev/actions\n');
+      process.stderr.write('Free scanner (no signup): https://app.toolshield-audit.workers.dev/#free-scan — Pro deep audit / CI packs: https://app.toolshield-audit.workers.dev/#pro\n');
     }
   }
 
